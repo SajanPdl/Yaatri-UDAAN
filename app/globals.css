@@ -1,0 +1,44 @@
+@import "tailwindcss";
+@import "@fontsource-variable/anek-devanagari/standard.css";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+@theme {
+  --color-ivory: #f5f3e7;
+  --color-paper: #fcfbf5;
+  --color-charcoal: #2a2d2a;
+  --color-stone: #62665c;
+  --color-line: #d3d1bf;
+  --color-sal: #264a3c;
+  --color-sal-light: #a9c2b0;
+  --color-mustard: #e0a81e;
+  --color-brick: #8c3527;
+  --font-sans: "Anek Devanagari Variable", "Noto Sans Devanagari", sans-serif;
+}
+
+@layer base {
+  html { background: var(--color-ivory); color: var(--color-charcoal); font-size: 17px; }
+  body { line-height: 1.5; }
+  h1, h2, h3 { font-stretch: 112%; font-weight: 640; line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance; }
+  button, select, summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; opacity: 0.55; }
+  :focus-visible { outline: 3px solid var(--color-mustard); outline-offset: 2px; }
+  ::selection { background: var(--color-mustard); }
+}
+
+@layer components {
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0.55rem 1.25rem 0.25rem; background: var(--color-charcoal); color: var(--color-paper); font-weight: 600; border-radius: 4px; }
+  .btn:hover:not(:disabled) { background: var(--color-sal); }
+  .btn-quiet { background: transparent; color: inherit; border: 1.5px solid currentColor; }
+  .btn-quiet:hover:not(:disabled) { background: var(--color-charcoal); color: var(--color-paper); }
+  .field { width: 100%; min-height: 46px; padding: 0.62rem 0.75rem 0.38rem; background: var(--color-paper); border: 1.5px solid #8d9083; border-radius: 4px; }
+  .label { display: block; font-weight: 600; margin-bottom: 0.3rem; }
+  .chip { min-height: 42px; padding: 0.36rem 0.95rem 0.12rem; border: 1.5px solid currentColor; border-radius: 999px; }
+  .chip[aria-pressed="true"] { background: var(--color-charcoal); border-color: var(--color-charcoal); color: var(--color-paper); }
+  .chip-dark[aria-pressed="true"] { background: var(--color-mustard); border-color: var(--color-mustard); color: var(--color-charcoal); font-weight: 600; }
+  .link { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .link:hover { text-decoration-thickness: 2px; }
+}
+
+.route { stroke-dasharray: 1; animation: draw 0.9s ease-out; }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .route { animation: none; } }
