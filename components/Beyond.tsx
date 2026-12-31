@@ -16,7 +16,7 @@ export function Beyond({ all, from }: { all: Listing[]; from?: string }) {
 
   return (
     <>
-      <section className="bg-sal text-paper">
+      <section id="plan" className="bg-sal text-paper">
         <div className="mx-auto grid max-w-7xl items-center gap-x-12 px-5 pt-10 pb-6 lg:grid-cols-[1fr_1.05fr] lg:py-6">
           <div>
             <h1 className="text-[2.6rem] sm:text-6xl">What&rsquo;s beyond {start.title}?</h1>

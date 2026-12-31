@@ -42,3 +42,15 @@
 .route { stroke-dasharray: 1; animation: draw 0.9s ease-out; }
 @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .route { animation: none; } }
+
+.hero { height: 230vh; position: relative; margin-top: -74px; }
+.hero-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.hero-scene { position: absolute; inset: 0; overflow: hidden; background: #7f9db5; clip-path: inset(50%); }
+.hero-cam { position: absolute; inset: 0; transform-origin: 52% 46%; }
+.hero-cam img { position: absolute; left: 50%; top: 50%; width: max(122vw, 195.2svh); aspect-ratio: 1.6; max-width: none; height: auto; }
+.hero-fog { position: absolute; left: -30%; width: 160%; top: 47%; height: 15%; filter: blur(14px); background: radial-gradient(closest-side at 28% 50%, #f4e3d6cc, transparent), radial-gradient(closest-side at 66% 60%, #e8dedfb8, transparent); animation: drift 46s ease-in-out infinite alternate; }
+@keyframes drift { from { transform: translateX(-9%); } to { transform: translateX(9%); } }
+.hero-shade { position: absolute; inset: 0; opacity: 0; background: linear-gradient(#12303fc4, #12303f4d 38%, transparent 56%); }
+.hero-word { position: absolute; left: 0; top: 0; font-weight: 800; font-stretch: 125%; line-height: 0.8; letter-spacing: -0.045em; white-space: nowrap; }
+.hero-say { position: absolute; inset: max(60px, 10svh) 20px auto; text-align: center; color: #fff; opacity: 0; visibility: hidden; text-wrap: balance; font-size: clamp(34px, min(5.4vw, 9svh), 80px); font-weight: 660; font-stretch: 114%; line-height: 1.08; letter-spacing: -0.02em; }
+@media (prefers-reduced-motion: reduce) { .hero-fog { animation: none; } }

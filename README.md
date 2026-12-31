@@ -17,7 +17,7 @@ Open http://localhost:3000. It works straight away and saves to a file in `.data
 
 Use two browser windows: a normal one for the host, a private one for the verifier and traveller.
 
-1. **Plan a journey:** at Phewa Lake, choose only "Local food" and "Half day". Nobody has shared this yet.
+1. **Plan a journey:** scroll past the opening, then at Phewa Lake, choose only "Local food" and "Half day". Nobody has shared this yet.
 2. **Host:** speak or type in Nepali, get the English, correct it, choose "Local food", tap the map, send.
 3. **Verify:** the code is `demo`. Add a group name and publish.
 4. **Plan a journey:** repeat step 1. The new listing is now in the route.
@@ -41,7 +41,8 @@ Speaking works in Chrome and needs internet and a microphone. Chrome sends the a
 - `lib/seed.ts`: the Pokhara demo entries. Check and correct these.
 - `lib/store.ts`: saving, privacy and access checks.
 - `app/api/draft/route.ts`: the AI instructions.
-- `components/`: the screens.
+- `components/`: the screens. `Hero.tsx` is the opening animation.
+- `public/far.webp`, `public/near.webp`: the two layers of the rendered mountain scene.
 
 ## Before real travellers use it
 
