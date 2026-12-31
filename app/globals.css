@@ -8,8 +8,7 @@
   --color-charcoal: #2a2d2a;
   --color-stone: #62665c;
   --color-line: #d3d1bf;
-  --color-sal: #264a3c;
-  --color-sal-light: #a9c2b0;
+  --color-lake: #1c4356;
   --color-mustard: #e0a81e;
   --color-brick: #8c3527;
   --font-sans: "Anek Devanagari Variable", "Noto Sans Devanagari", sans-serif;
@@ -18,7 +17,7 @@
 @layer base {
   html { background: var(--color-ivory); color: var(--color-charcoal); font-size: 17px; }
   body { line-height: 1.5; }
-  h1, h2, h3 { font-stretch: 112%; font-weight: 640; line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance; }
+  h1, h2, h3 { font-stretch: 125%; font-weight: 740; line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance; }
   button, select, summary { cursor: pointer; }
   button:disabled { cursor: not-allowed; opacity: 0.55; }
   :focus-visible { outline: 3px solid var(--color-mustard); outline-offset: 2px; }
@@ -27,14 +26,37 @@
 
 @layer components {
   .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0.55rem 1.25rem 0.25rem; background: var(--color-charcoal); color: var(--color-paper); font-weight: 600; border-radius: 4px; }
-  .btn:hover:not(:disabled) { background: var(--color-sal); }
+  .btn:hover:not(:disabled) { background: var(--color-lake); }
   .btn-quiet { background: transparent; color: inherit; border: 1.5px solid currentColor; }
   .btn-quiet:hover:not(:disabled) { background: var(--color-charcoal); color: var(--color-paper); }
   .field { width: 100%; min-height: 46px; padding: 0.62rem 0.75rem 0.38rem; background: var(--color-paper); border: 1.5px solid #8d9083; border-radius: 4px; }
   .label { display: block; font-weight: 600; margin-bottom: 0.3rem; }
   .chip { min-height: 42px; padding: 0.36rem 0.95rem 0.12rem; border: 1.5px solid currentColor; border-radius: 999px; }
   .chip[aria-pressed="true"] { background: var(--color-charcoal); border-color: var(--color-charcoal); color: var(--color-paper); }
-  .chip-dark[aria-pressed="true"] { background: var(--color-mustard); border-color: var(--color-mustard); color: var(--color-charcoal); font-weight: 600; }
+  .chip:hover:not([aria-pressed="true"]) { background: var(--color-paper); }
+  .title { display: flex; flex-wrap: wrap; align-items: center; gap: 0.1em 0.16em; font-weight: 800; line-height: 0.98; letter-spacing: -0.045em; font-size: min(clamp(44px, 7.3vw, 104px), calc((100vw - 40px) / (var(--longest) * 0.74))); }
+  .title > span:not(.window) { position: relative; top: 0.12em; min-width: 0; overflow-wrap: anywhere; }
+  .window { position: relative; display: block; flex: 1 1 1.9em; height: 1.16em; overflow: hidden; border-radius: 999px; background: #7f9db5; }
+  .scene { position: absolute; top: 50%; display: block; aspect-ratio: 1.6; background: url(/near.webp) 0 0 / 100% auto no-repeat, url(/far.webp) 0 0 / 100% auto no-repeat; }
+  .dusk::after { content: ""; position: absolute; inset: 0; background: #12303f94; }
+  .pick { position: relative; z-index: 1; width: 100%; height: 100%; padding: 0.1em max(1.5em, 42px) 0 max(0.5em, 18px); appearance: none; background: none; color: #fff; font-weight: 740; font-stretch: 125%; letter-spacing: -0.035em; text-overflow: ellipsis; border-radius: 999px; }
+  .pick option { color: var(--color-charcoal); background: var(--color-paper); font-size: 17px; font-weight: 400; letter-spacing: 0; }
+  .pick:focus-visible { outline-offset: -5px; }
+  .big { font-size: clamp(44px, 9.2vw, 132px); font-weight: 800; line-height: 0.95; letter-spacing: -0.045em; }
+  .place { display: flex; align-items: center; gap: 0 1.4rem; padding: 1.35rem 0 1.15rem; }
+  .place-name { font-size: clamp(27px, 3.7vw, 52px); font-weight: 760; font-stretch: 125%; line-height: 1.04; letter-spacing: -0.04em; }
+  .place-window { flex: 0 0 auto; width: 0; height: 62px; margin-left: -1.4rem; transition: width 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), margin 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .place:is(:hover, :focus-visible) .place-window { width: 170px; margin-left: 0; }
+  .place-facts { display: flex; flex-direction: column; align-items: flex-end; gap: 0.4rem; flex: 0 0 auto; max-width: 19rem; margin-left: auto; text-align: right; }
+  .guest { position: relative; overflow: clip; background: #12303f; color: #fff; }
+  .scene-fill { top: 0; left: 50%; height: 100%; min-width: 100%; transform: translateX(-50%); }
+  .ask summary { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.4rem 0 1.2rem; list-style: none; }
+  .ask summary::-webkit-details-marker { display: none; }
+  .ask svg { flex: none; width: 22px; transition: transform 0.2s; }
+  .ask[open] svg { transform: rotate(180deg); }
+  .ending { font-size: min(13.2vw, 176px); }
+  .frame { overflow: hidden; border-radius: 40px; }
+  @media (max-width: 720px) { .title { flex-direction: column; align-items: stretch; font-size: min(15vw, calc((100vw - 40px) / (var(--longest) * 0.74))); } .title .window { flex: none; height: 104px; } .frame { border-radius: 28px; } .title.ending { font-size: 19vw; } .title.ending .window { height: 180px; } .place { flex-direction: column; align-items: flex-start; gap: 0.6rem; } .place-window { display: none; } .place-facts { align-items: flex-start; margin: 0; text-align: left; } }
   .link { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
   .link:hover { text-decoration-thickness: 2px; }
 }
@@ -54,3 +76,14 @@
 .hero-word { position: absolute; left: 0; top: 0; font-weight: 800; font-stretch: 125%; line-height: 0.8; letter-spacing: -0.045em; white-space: nowrap; }
 .hero-say { position: absolute; inset: max(60px, 10svh) 20px auto; text-align: center; color: #fff; opacity: 0; visibility: hidden; text-wrap: balance; font-size: clamp(34px, min(5.4vw, 9svh), 80px); font-weight: 660; font-stretch: 114%; line-height: 1.08; letter-spacing: -0.02em; }
 @media (prefers-reduced-motion: reduce) { .hero-fog { animation: none; } }
+
+/* The scene opens as you reach it, the way the first screen does. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .guest { animation: open linear both; animation-timeline: view(); animation-range: entry 15% cover 42%; }
+    .guest > div { animation: appear linear both; animation-timeline: view(); animation-range: cover 30% cover 42%; }
+  }
+}
+@keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+@keyframes open { from { clip-path: inset(6% 20% 30% round 400px); } to { clip-path: inset(0 0 0 round 0px); } }
+@media (prefers-reduced-motion: reduce) { .place-window, .ask svg { transition: none; } }

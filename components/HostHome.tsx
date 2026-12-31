@@ -5,6 +5,7 @@ import { api, hostKey } from "@/lib/client";
 import type { Listing, VisitRequest } from "@/lib/types";
 import { Badge } from "./Badge";
 import { HostForm } from "./HostForm";
+import { Title } from "./Title";
 
 type Data = { listings: Listing[]; requests: Omit<VisitRequest, "hostHash">[] };
 
@@ -19,15 +20,16 @@ export function HostHome() {
 
   if (!d) return <p className="mx-auto max-w-4xl px-5 py-10" role={error ? "alert" : "status"}>{error || "Loading your listings"}</p>;
   if (adding || !d.listings.length) return (
-    <div className="mx-auto max-w-4xl px-5 pt-6 pb-16">
-      <h1 className="mb-8 text-5xl">Share your place</h1>
+    <div className="mx-auto max-w-7xl px-5 pt-6 pb-16">
+      <div className="mb-10"><Title a="Share" b="your place" x={15} zoom={1.35} /></div>
       {adding && <button className="link mb-6" onClick={() => setAdding(false)}>Back to my listings</button>}
       <HostForm onSent={() => { setSent(true); setAdding(false); load(); window.scrollTo(0, 0); }} />
     </div>
   );
   return (
-    <div className="mx-auto max-w-4xl px-5 pt-6 pb-16">
-      <div className="flex flex-wrap items-center justify-between gap-4"><h1 className="text-5xl">Your visitors</h1><button className="btn" onClick={() => { setSent(false); setAdding(true); }}>Add another experience</button></div>
+    <div className="mx-auto max-w-7xl px-5 pt-6 pb-16">
+      <Title a="Your" b="visitors" x={15} zoom={1.35} />
+      <div className="mt-8"><button className="btn" onClick={() => { setSent(false); setAdding(true); }}>Add another experience</button></div>
       {sent && <p role="status" className="mt-6 border-l-4 border-mustard pl-4 text-lg">Sent for checking. Travellers will see it once a local verifier approves it.</p>}
       {error && <p role="alert" className="mt-4 text-brick">{error}</p>}
       <section className="mt-8">
@@ -44,7 +46,7 @@ export function HostHome() {
           </div>
         )) : <p className="border-t border-line py-5 text-lg">No requests yet. They&rsquo;ll appear here as soon as a traveller asks to visit.</p>}
       </section>
-      <h2 className="mt-10 text-3xl">Your listings</h2>
+      <h2 className="mt-14 text-4xl">Your listings</h2>
       <ul className="mt-4">{d.listings.map((l) => <li key={l.id} className="flex flex-wrap items-center justify-between gap-3 border-t border-line py-4"><span className="text-xl font-semibold">{l.status === "verified" ? <Link className="link" href={`/place/${l.id}`}>{l.title}</Link> : l.title}</span><Badge l={l} /></li>)}</ul>
       <p className="mt-6 text-stone">Your listings are tied to this browser. Clearing its data will remove your access to them.</p>
     </div>

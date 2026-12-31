@@ -28,26 +28,26 @@ export function Rings({ start, all, journey }: { start: Listing; all: Listing[];
 
   return (
     <svg viewBox="0 0 640 640" className="block h-auto w-full" role="img" aria-label={`${stops.length} stops around ${start.title}: ${stops.map((s) => s.l.title).join(", ") || "none"}`}>
-      {Array.from({ length: 13 }, (_, i) => <path key={i} d={contour(22 + i * 23, i * 0.35)} fill="none" stroke="#a9c2b0" strokeWidth="1" opacity={0.17} />)}
+      {Array.from({ length: 13 }, (_, i) => <path key={i} d={contour(22 + i * 23, i * 0.35)} fill="none" stroke="#2a2d2a" strokeWidth="1" opacity={0.1} />)}
       {[2, 8, 20].map((d) => (
         <g key={d}>
-          <path d={contour(radius(d), d)} fill="none" stroke="#a9c2b0" strokeWidth="1.4" opacity="0.7" />
-          <text x={C} y={C + radius(d) + 5} textAnchor="middle" className="text-[26px] sm:text-[15px]" fill="#d5e2d7" stroke="#264a3c" strokeWidth="7" paintOrder="stroke">{d} km</text>
+          <path d={contour(radius(d), d)} fill="none" stroke="#2a2d2a" strokeWidth="1.4" opacity="0.38" />
+          <text x={C} y={C + radius(d) + 5} textAnchor="middle" className="text-[26px] sm:text-[15px]" fill="#62665c" stroke="#f5f3e7" strokeWidth="7" paintOrder="stroke">{d} km</text>
         </g>
       ))}
       {all.filter((l) => l.id !== start.id && km(start, l) <= 30 && !stops.some((s) => s.l.id === l.id)).map((l) => {
         const p = at(l);
-        return <circle key={l.id} cx={p.x} cy={p.y} r="5" fill="#264a3c" stroke="#a9c2b0" strokeWidth="2"><title>{l.title}</title></circle>;
+        return <circle key={l.id} cx={p.x} cy={p.y} r="5" fill="#f5f3e7" stroke="#62665c" strokeWidth="2"><title>{l.title}</title></circle>;
       })}
-      {route && <path key={route} d={route} pathLength={1} className="route" fill="none" stroke="#e0a81e" strokeWidth="2.5" strokeLinejoin="round" />}
-      <circle cx={C} cy={C} r="9" fill="#fcfbf5" />
+      {route && <path key={route} d={route} pathLength={1} className="route" fill="none" stroke="#2a2d2a" strokeWidth="2.5" strokeLinejoin="round" />}
+      <circle cx={C} cy={C} r="10" fill="#1c4356" />
       {labels.map((s) => {
         const left = s.x > 400;
         return (
           <g key={s.l.id}>
             <circle cx={s.x} cy={s.y} className="[r:25px] sm:[r:14px]" fill="#e0a81e" />
             <text x={s.x} y={s.y} dy="0.34em" textAnchor="middle" className="text-[29px] sm:text-[16px]" fontWeight="700" fill="#2a2d2a">{s.n}</text>
-            <text className="max-sm:hidden" x={s.x + (left ? -21 : 21)} y={s.ly + 5.5} textAnchor={left ? "end" : "start"} fontSize="17" fontWeight="600" fill="#fcfbf5" stroke="#264a3c" strokeWidth="6" paintOrder="stroke">{s.l.title.length > 27 ? s.l.title.slice(0, 26) + "…" : s.l.title}</text>
+            <text className="max-sm:hidden" x={s.x + (left ? -21 : 21)} y={s.ly + 5.5} textAnchor={left ? "end" : "start"} fontSize="17" fontWeight="600" fill="#2a2d2a" stroke="#f5f3e7" strokeWidth="6" paintOrder="stroke">{s.l.title.length > 27 ? s.l.title.slice(0, 26) + "…" : s.l.title}</text>
           </g>
         );
       })}

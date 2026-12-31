@@ -13,8 +13,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <body className="flex min-h-screen flex-col">
         <Nav />
         <main className="flex-1">{children}</main>
-        <footer className="mx-auto flex w-full max-w-7xl flex-wrap justify-between gap-x-8 gap-y-1 border-t border-line px-5 py-6 text-stone">
+        <footer className="mx-auto flex w-full max-w-7xl flex-wrap items-center gap-x-8 gap-y-1 px-5 py-8 text-stone">
           <p>YAATRI. Beyond the Destination.</p>
+          <i className="h-px flex-1 bg-[#a9a99c] max-sm:hidden" />
           <p>Pilot area: Pokhara. Travel times are estimates.</p>
         </footer>
       </body>

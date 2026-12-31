@@ -35,7 +35,7 @@ export function PlaceMap({ pins, active, onSelect, onPick, className }: { pins: 
       el.setAttribute("aria-label", p.title);
       el.title = p.title;
       const on = p.id === active;
-      el.style.cssText = `width:${on ? 30 : 22}px;height:${on ? 30 : 22}px;border-radius:50%;border:3px solid #fcfbf5;box-shadow:0 0 0 1.5px #2a2d2a;background:${on ? "#e0a81e" : p.verified ? "#264a3c" : "#8d9083"};z-index:${on ? 2 : 1}`;
+      el.style.cssText = `width:${on ? 30 : 22}px;height:${on ? 30 : 22}px;border-radius:50%;border:3px solid #fcfbf5;box-shadow:0 0 0 1.5px #2a2d2a;background:${on ? "#e0a81e" : p.verified ? "#1c4356" : "#8d9083"};z-index:${on ? 2 : 1}`;
       el.onclick = (e) => { e.stopPropagation(); cb.current.onSelect?.(p.id); };
       return new maplibregl.Marker({ element: el }).setLngLat([p.lng, p.lat]).addTo(m);
     });
@@ -43,7 +43,7 @@ export function PlaceMap({ pins, active, onSelect, onPick, className }: { pins: 
   }, [pins, active]);
 
   return (
-    <div className={`relative overflow-hidden rounded bg-[#e3e4d6] ${className ?? ""}`}>
+    <div className={`relative overflow-hidden bg-[#e3e4d6] ${className ?? ""}`}>
       <div ref={box} className="!absolute inset-0" />
       {problem && <p className="absolute top-3 left-3 z-10 rounded bg-paper px-3 py-1.5">{problem}</p>}
     </div>

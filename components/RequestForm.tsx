@@ -15,7 +15,7 @@ export function RequestForm({ id, host }: { id: string; host: string }) {
         setState("sent");
       } catch (x) { setError((x as Error).message); setState("idle"); }
     }}>
-      <h2 className="text-2xl">Ask {host} to visit</h2>
+      <h2 className="text-3xl">Ask {host} to visit</h2>
       <label><span className="label">Your name</span><input name="name" required maxLength={60} autoComplete="name" className="field" /></label>
       <label><span className="label">Phone, WhatsApp or email</span><input name="contact" required maxLength={100} className="field" /></label>
       <div className="grid grid-cols-2 gap-4">
